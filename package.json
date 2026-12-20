@@ -1,0 +1,182 @@
+{
+  "name": "@paymos/oauth-client",
+  "version": "1.0.0",
+  "description": "Zero-dependency TypeScript/Node.js OAuth 2.1 client library with PKCE (S256), Protected Resource Metadata (RFC 9728), Authorization Server Metadata (RFC 8414), Dynamic Client Registration (RFC 7591), Loopback Redirect (RFC 8252), Token Revocation (RFC 7009), and Paymos Merchant MCP preset.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Paymos Labs <support@paymos.io>",
+  "maintainers": [
+    {
+      "name": "Alex Volkov",
+      "email": "alex@paymos.io"
+    }
+  ],
+  "homepage": "https://paymos.io/docs/mcp",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Paymos-labs/paymos-oauth-client.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Paymos-labs/paymos-oauth-client/issues"
+  },
+  "keywords": [
+    "oauth",
+    "oauth2",
+    "oauth2.1",
+    "pkce",
+    "rfc7636",
+    "rfc8252",
+    "rfc8414",
+    "rfc9728",
+    "rfc7591",
+    "rfc7009",
+    "rfc8707",
+    "rfc9207",
+    "mcp",
+    "paymos",
+    "typescript",
+    "zero-dependency"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "sideEffects": false,
+  "main": "./dist/cjs/index.js",
+  "module": "./dist/esm/index.js",
+  "types": "./dist/cjs/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/esm/index.d.ts",
+        "default": "./dist/esm/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/index.d.ts",
+        "default": "./dist/cjs/index.js"
+      }
+    },
+    "./pkce": {
+      "import": {
+        "types": "./dist/esm/pkce.d.ts",
+        "default": "./dist/esm/pkce.js"
+      },
+      "require": {
+        "types": "./dist/cjs/pkce.d.ts",
+        "default": "./dist/cjs/pkce.js"
+      }
+    },
+    "./url": {
+      "import": {
+        "types": "./dist/esm/url.d.ts",
+        "default": "./dist/esm/url.js"
+      },
+      "require": {
+        "types": "./dist/cjs/url.d.ts",
+        "default": "./dist/cjs/url.js"
+      }
+    },
+    "./discovery": {
+      "import": {
+        "types": "./dist/esm/discovery.d.ts",
+        "default": "./dist/esm/discovery.js"
+      },
+      "require": {
+        "types": "./dist/cjs/discovery.d.ts",
+        "default": "./dist/cjs/discovery.js"
+      }
+    },
+    "./dcr": {
+      "import": {
+        "types": "./dist/esm/dcr.d.ts",
+        "default": "./dist/esm/dcr.js"
+      },
+      "require": {
+        "types": "./dist/cjs/dcr.d.ts",
+        "default": "./dist/cjs/dcr.js"
+      }
+    },
+    "./token": {
+      "import": {
+        "types": "./dist/esm/token.d.ts",
+        "default": "./dist/esm/token.js"
+      },
+      "require": {
+        "types": "./dist/cjs/token.d.ts",
+        "default": "./dist/cjs/token.js"
+      }
+    },
+    "./loopback": {
+      "import": {
+        "types": "./dist/esm/loopback.d.ts",
+        "default": "./dist/esm/loopback.js"
+      },
+      "require": {
+        "types": "./dist/cjs/loopback.d.ts",
+        "default": "./dist/cjs/loopback.js"
+      }
+    },
+    "./store": {
+      "import": {
+        "types": "./dist/esm/store.d.ts",
+        "default": "./dist/esm/store.js"
+      },
+      "require": {
+        "types": "./dist/cjs/store.d.ts",
+        "default": "./dist/cjs/store.js"
+      }
+    },
+    "./redactor": {
+      "import": {
+        "types": "./dist/esm/redactor.d.ts",
+        "default": "./dist/esm/redactor.js"
+      },
+      "require": {
+        "types": "./dist/cjs/redactor.d.ts",
+        "default": "./dist/cjs/redactor.js"
+      }
+    },
+    "./paymos": {
+      "import": {
+        "types": "./dist/esm/paymos-preset.d.ts",
+        "default": "./dist/esm/paymos-preset.js"
+      },
+      "require": {
+        "types": "./dist/cjs/paymos-preset.d.ts",
+        "default": "./dist/cjs/paymos-preset.js"
+      }
+    },
+    "./errors": {
+      "import": {
+        "types": "./dist/esm/errors.d.ts",
+        "default": "./dist/esm/errors.js"
+      },
+      "require": {
+        "types": "./dist/cjs/errors.d.ts",
+        "default": "./dist/cjs/errors.js"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md",
+    "SECURITY.md"
+  ],
+  "scripts": {
+    "clean": "node -e \"import('node:fs').then((fs) => fs.rmSync('dist', { recursive: true, force: true }))\"",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "build": "node scripts/build.mjs",
+    "test": "node --test",
+    "prepack": "npm run typecheck && npm run build && npm test"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.7.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
