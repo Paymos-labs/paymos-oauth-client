@@ -1,6 +1,6 @@
 {
   "name": "@paymos/oauth-client",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Zero-dependency TypeScript/Node.js OAuth 2.1 client library with PKCE (S256), Protected Resource Metadata (RFC 9728), Authorization Server Metadata (RFC 8414), Dynamic Client Registration (RFC 7591), Loopback Redirect (RFC 8252), Token Revocation (RFC 7009), and Paymos Merchant MCP preset.",
   "type": "module",
   "license": "MIT",
